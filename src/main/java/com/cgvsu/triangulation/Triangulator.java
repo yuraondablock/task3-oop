@@ -59,10 +59,10 @@ public class Triangulator {
     private static Polygon copyPolygon(Polygon source) {
         Polygon copy = new Polygon();
         copy.setVertexIndices(new ArrayList<>(source.getVertexIndices()));
-        if (source.getTextureVertexIndices() != null) {
+        if (source.getTextureVertexIndices() != null && source.getTextureVertexIndices().size() >= 3) {
             copy.setTextureVertexIndices(new ArrayList<>(source.getTextureVertexIndices()));
         }
-        if (source.getNormalIndices() != null) {
+        if (source.getNormalIndices() != null && source.getNormalIndices().size() >= 3) {
             copy.setNormalIndices(new ArrayList<>(source.getNormalIndices()));
         }
         return copy;
