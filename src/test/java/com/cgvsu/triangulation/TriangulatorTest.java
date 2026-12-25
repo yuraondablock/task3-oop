@@ -5,6 +5,8 @@ import com.cgvsu.model.Polygon;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.concurrent.atomic.AtomicInteger;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TriangulatorTest {
@@ -73,5 +75,29 @@ public class TriangulatorTest {
     @Test
     void testNullModelThrows() {
         assertThrows(IllegalArgumentException.class, () -> Triangulator.triangulate(null));
+    }
+
+    @Test
+    void testNullStrategyThrows() {
+        assertThrows(IllegalArgumentException.class, () -> new Triangulator(null));
+    }
+
+    @Test
+    void testCustomStrategyUsedPolymorphically() {
+        AtomicInteger calls = new AtomicInteger(0);
+        TriangulationStrategy customStrategy = polygon -> {
+            calls.incrementAndGet();
+            return Collections.singletonList(polygon);
+        };
+
+        Model model = new Model();
+        model.polygons.add(makePolygon(0, 1, 2, 3));
+        model.polygons.add(makePolygon(4, 5, 6));
+
+        Triangulator triangulator = new Triangulator(customStrategy);
+        TriangulatedModel result = triangulator.process(model);
+
+        assertEquals(2, calls.get());
+        assertEquals(2, result.polygons.size());
     }
 }
